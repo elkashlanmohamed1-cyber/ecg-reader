@@ -13,70 +13,16 @@
 <main class="file-card" dir="rtl" lang="ar">
 
   <header class="file-header">
-    <h1 class="file-title">نموذج بيقرا الـ ECG</h1>
-    <p class="file-fact">نموذج بحثي، مش للتشخيص</p>
-    <p class="file-intro">النموذج بيقرا نبضات القلب في تسجيل ECG ويصنّف كل نبضة: طبيعية، أو مبكرة من الأذين، أو مبكرة من البطين (PVC)، أو اندماج. اتدرّب على بيانات PhysioNet المفتوحة.</p>
+    <h1 class="file-title">اقرا الـ ECG من صورة</h1>
   </header>
 
-  <!-- ============ التجربة ============ -->
-  <section class="file-group" aria-labelledby="g-demo">
-    <hgroup class="file-group-head">
-      <p class="file-group-label">اختار تسجيل</p>
-      <h2 id="g-demo" class="file-group-heading">جرّب النموذج على تسجيلات حقيقية</h2>
-    </hgroup>
-
-    <p class="file-p">التسجيلات دي من قاعدة MIT-BIH، من مرضى النموذج ما اتدرّبش عليهم. النموذج بيشتغل هنا في المتصفح ومش بيشوف تشخيص الدكتور، وبنعرضه بس للمقارنة.</p>
-
-    <div class="file-control" role="group" aria-labelledby="l-record">
-      <span id="l-record" class="file-control-label">التسجيل</span>
-      <div class="file-choice-row" id="record-choice">
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="233" aria-pressed="true">233</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="100" aria-pressed="false">100</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="221" aria-pressed="false">221</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="228" aria-pressed="false">228</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="210" aria-pressed="false">210</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="232" aria-pressed="false">232</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="214" aria-pressed="false">214</button>
-      </div>
-    </div>
-
-    <p class="file-p" id="record-note">تسجيل 233: نبضات PVC كتيرة.</p>
-
-    <div class="file-control" role="group" aria-labelledby="l-window">
-      <span id="l-window" class="file-control-label">الفترة بالثواني</span>
-      <div class="file-choice-row" id="window-choice">
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="0" aria-pressed="true">من 0 إلى 5</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="1" aria-pressed="false">من 5 إلى 10</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="2" aria-pressed="false">من 10 إلى 15</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="3" aria-pressed="false">من 15 إلى 20</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="4" aria-pressed="false">من 20 إلى 25</button>
-        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="5" aria-pressed="false">من 25 إلى 30</button>
-      </div>
-    </div>
-
-    <div class="ecg-box" dir="ltr" id="ecg-box"></div>
-
-    <p class="file-caption">الحرف فوق كل نبضة هو قرار النموذج. دايرة صلبة خضرا يعني متطابق مع الدكتور، ودايرة متقطعة يعني مختلف. اضغط على أي نبضة تشوف التفاصيل.</p>
-  </section>
-
   <!-- ============ ارفع صورة ============ -->
-  <section class="file-group up-section" aria-labelledby="g-upload">
-    <hgroup class="file-group-head">
-      <p class="file-group-label">جديد</p>
-      <h2 id="g-upload" class="file-group-heading">ارفع صورة ECG واقراها</h2>
-    </hgroup>
-
-    <p class="file-p"><span class="file-strong">الأداة دي بتقرا شريط واحد متصل.</span> لو الصورة ECG كامل بـ 12 قناة (4 صفوف × 3 أعمدة مثلاً)، اقصّ الشريط الطويل اللي تحت (Lead II) وارفع الجزء ده لوحده. الصورة اللي فيها كذا صف بتخلي الخط يتلخبط بين الصفوف، والقراية تبقى غلط.</p>
-
-    <p class="file-p">لو عندك صورة أو سكرين شوت لشريط ECG، ارفعها هنا. الصفحة بتفصل خط القلب عن شبكة الورق، بتقيس المقياس من الشبكة نفسها (25 مم/ث و10 مم/مللي فولت)، وبتطلّع النبضات وتصنّف كل واحدة زي قسم التجربة بالظبط. كل ده بيحصل في المتصفح، والصورة مش بتترفع على أي سيرفر.</p>
-
+  <section class="file-group up-section" aria-label="ارفع صورة ECG">
     <div class="up-drop" id="up-drop">
       <p class="up-drop-title" id="up-empty">اختار صورة من جهازك أو اسحبها هنا</p>
       <div class="file-choice-row">
         <button type="button" class="file-button" data-variant="primary" id="up-pick">اختار صورة</button>
-        <button type="button" class="file-button" data-variant="secondary" id="up-sample">جرّب صورة جاهزة</button>
       </div>
-      <p class="file-caption">PNG أو JPG. أحسن حاجة صورة واضحة للشريط كله والشبكة باينة فيه. تقدر كمان تعمل لصق لسكرين شوت من الكليب بورد.</p>
       <input type="file" id="up-file" accept="image/*" hidden>
     </div>
 
@@ -97,174 +43,12 @@
 
     <div id="up-result" hidden></div>
 
-    <aside class="file-callout file-bar" data-tone="warning">
-      <span class="file-strong">قبل ما تعتمد على قراية الصورة</span>
-      <span>لو الشبكة مش واضحة، الصفحة بتفترض إن عرض الشريط 10 ثواني، والمقياس بيبقى تقريبي. والنموذج بيصنّف شكل النبضة بس: هو مش بيقيس ST ولا T ولا بيدّي تشخيص، فممكن ECG فيه احتشاء تطلع نبضاته «طبيعية» في القراية دي. النموذج والقراية من الصورة أدوات بحث، ومش بديل عن قراية دكتور.</span>
-    </aside>
   </section>
-
-  <!-- ============ التحقق من قراية الصور ============ -->
-  <section class="file-group" aria-labelledby="g-digitize">
-    <hgroup class="file-group-head">
-      <p class="file-group-label">التحقق</p>
-      <h2 id="g-digitize" class="file-group-heading">الصورة بتوصّل لنفس القرار؟</h2>
-    </hgroup>
-
-    <p class="file-p">عشان نعرف الصورة بتضيّع قد إيه، خدنا التسجيلات السبعة اللي فوق ورسمناها على ورق ECG بنفس المقياس (25 مم/ث و10 مم/مللي فولت)، وشغّلنا نفس الكود اللي بيقرا الصور عليها، وبعدها قارنّا قرار النموذج على كل نبضة في الصورة بقراره على نفس النبضة في الإشارة الرقمية الأصلية. المقارنة بين النموذج والنموذج، مش بين النموذج والدكتور، عشان نفصل غلط القراية من الصورة عن غلط النموذج نفسه.</p>
-
-    <div class="file-rows">
-      <div class="file-row">
-        <span class="file-row-slot is-number">1</span>
-        <div class="file-row-body">
-          <div class="file-row-main">
-            <span class="file-strong">صورة نضيفة (سكرين شوت أو سكان)</span>
-            <span class="file-row-detail">56 من 71 نبضة، والشبكة اتقرت صح في 7 تسجيلات من 7</span>
-          </div>
-          <bdi class="file-row-value file-known">78.9%</bdi>
-        </div>
-      </div>
-      <div class="file-row">
-        <span class="file-row-slot is-number">2</span>
-        <div class="file-row-body">
-          <div class="file-row-main">
-            <span class="file-strong">تصوير موبايل عادي</span>
-            <span class="file-row-detail">28 من 66 نبضة، بميل خفيف وبلور بسيط وضغط JPEG</span>
-          </div>
-          <bdi class="file-row-value file-known">42.4%</bdi>
-        </div>
-      </div>
-      <div class="file-row">
-        <span class="file-row-slot is-number">3</span>
-        <div class="file-row-body">
-          <div class="file-row-main">
-            <span class="file-strong">تصوير مبلور ومايل</span>
-            <span class="file-row-detail">34 من 65 نبضة، بلور أقوى وإضاءة متغيرة</span>
-          </div>
-          <bdi class="file-row-value file-known">52.3%</bdi>
-        </div>
-      </div>
-      <div class="file-row">
-        <span class="file-row-slot is-number">4</span>
-        <div class="file-row-body">
-          <div class="file-row-main">
-            <span class="file-strong">تصوير سيء (بلور شديد وتصغير)</span>
-            <span class="file-row-detail">11 من 23 نبضة، أقل من نص الشبكة باين</span>
-          </div>
-          <bdi class="file-row-value file-known">47.8%</bdi>
-        </div>
-      </div>
-    </div>
-
-    <p class="file-p">يعني الصورة النضيفة بتوصل لحوالي 8 قرارات من كل 10، والتصوير بالموبايل بينزل لحوالي النص. الفرق كله جاي من قراية الصورة: الخط اللي بيتقري من صورة مبلورة بيتغيّر شكله شوية، والنموذج بيتأثر بالتغيير ده.</p>
-
-    <aside class="file-callout file-bar" data-tone="warning">
-      <span class="file-strong">حاجة لازم تعرفها عن قسم التجربة</span>
-      <span>لما شغّلنا نفس الكود على الإشارة الرقمية الأصلية للتسجيلات السبعة، النموذج طلّع قرارات مختلفة عن الحروف المعروضة في قسم التجربة في 66% من النبضات. يعني النوافذ اللي في demo.js اتحسبت بطريقة مش قادرين نعيدها من الإشارة نفسها، والأرقام فوق بتقيس القراية من الصورة بس.</span>
-    </aside>
-  </section>
-
-  <!-- ============ النتيجة ============ -->
-  <section class="file-group" aria-labelledby="g-summary">
-    <h2 id="g-summary" class="file-group-heading">النتيجة على التسجيل ده</h2>
-    <dl class="file-facts" id="summary-facts"></dl>
-    <p class="file-p">دي النبضات المحسوبة في المقطع اللي اتعرض (30 ثانية) من التسجيل.</p>
-  </section>
-
-  <!-- ============ النبضة المختارة ============ -->
-  <section class="file-group" id="beat-group" aria-labelledby="g-beat" hidden>
-    <h2 id="g-beat" class="file-group-heading">النبضة اللي اخترتها</h2>
-    <div id="beat-body"></div>
-  </section>
-
-  <!-- ============ الدقة ============ -->
-  <section class="file-group" aria-labelledby="g-accuracy">
-    <hgroup class="file-group-head">
-      <p class="file-group-label">الدقة</p>
-      <h2 id="g-accuracy" class="file-group-heading">الأداء على مرضى جداد</h2>
-    </hgroup>
-    <p class="file-p">اتدرّب النموذج على 22 مريض واتختبر على 22 مريض مختلفين، عشان الأرقام تبقى صادقة.</p>
-
-    <div class="file-rows">
-      <div class="file-row">
-        <span class="file-row-slot is-number">1</span>
-        <div class="file-row-body">
-          <div class="file-row-main">
-            <span class="file-strong">اكتشاف الـ PVC</span>
-            <span class="file-row-detail">sensitivity 87.9%، specificity 91.2%</span>
-          </div>
-          <bdi class="file-row-value file-known">AUC 0.971</bdi>
-        </div>
-      </div>
-      <div class="file-row">
-        <span class="file-row-slot is-number">2</span>
-        <div class="file-row-body">
-          <div class="file-row-main">
-            <span class="file-strong">النبضات فوق البطينية</span>
-            <span class="file-row-detail">sensitivity 56.8%، specificity 90.7%</span>
-          </div>
-          <bdi class="file-row-value file-known">AUC 0.831</bdi>
-        </div>
-      </div>
-      <div class="file-row">
-        <span class="file-row-slot is-number">3</span>
-        <div class="file-row-body">
-          <div class="file-row-main">
-            <span class="file-strong">النبضات الطبيعية</span>
-            <span class="file-row-detail">sensitivity 78.5%</span>
-          </div>
-          <bdi class="file-row-value file-known">AUC 0.903</bdi>
-        </div>
-      </div>
-      <div class="file-row">
-        <span class="file-row-slot is-number">4</span>
-        <div class="file-row-body">
-          <div class="file-row-main">
-            <span class="file-strong">الدقة الكلية</span>
-            <span class="file-row-detail">على 49,687 نبضة من 22 مريض لم يشوفهم النموذج</span>
-          </div>
-          <bdi class="file-row-value file-known">77.9%</bdi>
-        </div>
-      </div>
-    </div>
-
-    <figure class="file-figure" data-fit="contain">
-      <img src="roc_curves.png" alt="منحنيات ROC لكل فئة">
-      <figcaption>منحنيات ROC على مجموعة الاختبار</figcaption>
-    </figure>
-
-    <figure class="file-figure" data-fit="contain">
-      <img src="confusion_matrix.png" alt="مصفوفة الالتباس على مجموعة الاختبار">
-      <figcaption>مصفوفة الالتباس: الصفوف تشخيص الدكتور والأعمدة قرار النموذج</figcaption>
-    </figure>
-  </section>
-
-  <!-- ============ الطريقة ============ -->
-  <section class="file-group" aria-labelledby="g-method">
-    <hgroup class="file-group-head">
-      <p class="file-group-label">الطريقة</p>
-      <h2 id="g-method" class="file-group-heading">إزاي اتبنى</h2>
-    </hgroup>
-    <ul class="file-bullets">
-      <li>البيانات: قاعدة MIT-BIH من PhysioNet، تسجيلات بقناتين وكل نبضة عليها تشخيص دكتور.</li>
-      <li>كل نبضة بتتقص حوالي ثانية حواليها، وبنضيف توقيت النبضة بالنسبة للي قبلها وللي بعدها.</li>
-      <li>الشبكة العصبية فيها طبقتين مخفيتين (256 ثم 128) وبتطلع احتمال لكل فئة من الخمسة.</li>
-      <li>التقسيم بين مرضى التدريب ومرضى الاختبار على طريقة de Chazal 2004.</li>
-    </ul>
-  </section>
-
-  <aside class="file-callout file-bar" data-tone="warning">
-    <span class="file-strong">قبل ما تعتمد عليه</span>
-    <span>النموذج أداة بحث وتعلم ومش جهاز طبي. أي استخدام على مرضى محتاج تحقق خارجي وموافقات. التسجيلات المعروضة بتجرب النموذج على بيانات اختبار بس.</span>
-  </aside>
-
-  <footer class="file-closing">بيانات: MIT-BIH Arrhythmia Database على PhysioNet. الأرقام من التقييم على مجموعة الاختبار.</footer>
 
 </main>
 
 <script src="model.js"></script>
-<script src="demo.js"></script>
 <script src="digitize.js"></script>
-<script src="app.js"></script>
 <script src="upload.js"></script>
 </body>
 </html>

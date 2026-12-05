@@ -71,7 +71,6 @@
   var cropReset = document.getElementById("up-crop-reset");
   var statusEl = document.getElementById("up-status");
   var resultEl = document.getElementById("up-result");
-  var sampleButton = document.getElementById("up-sample");
   var cropManual = document.getElementById("up-crop-manual");
 
   if (!fileInput || !stageEl) return;
@@ -240,10 +239,8 @@
 
     var html =
       '<div class="ecg-box" dir="ltr">' + traceSVG(res, beats) + "</div>" +
-      '<p class="file-caption">الحرف فوق كل نبضة هو قرار النموذج على النبضة اللي في الصورة.</p>' +
       '<dl class="file-facts">' + factsHTML(items) + "</dl>" +
-      (notes ? '<ul class="file-bullets up-notes">' + notes + "</ul>" : "") +
-      '<p class="file-caption">الصورة اتحللت هنا في المتصفح، ومفيش حاجة اترفعت على أي سيرفر.</p>';
+      (notes ? '<ul class="file-bullets up-notes">' + notes + "</ul>" : "");
 
     resultEl.innerHTML = html;
     resultEl.hidden = false;
@@ -409,21 +406,6 @@
   // ---- wiring -------------------------------------------------------------
 
   pickButton.addEventListener("click", function () { fileInput.click(); });
-  sampleButton.addEventListener("click", function () {
-    setStatus("بنحمّل الصورة التجريبية…");
-    fetch("sample_strip.png")
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.blob();
-      })
-      .then(function (blob) {
-        loadFile(new File([blob], "sample_strip.png", { type: blob.type || "image/png" }));
-      })
-      .catch(function () {
-        setStatus("مش قادر أحمّل الصورة التجريبية. جرّب تختار صورة من جهازك.", "warning");
-      });
-  });
-
   fileInput.addEventListener("change", function () {
     if (fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]);
   });
