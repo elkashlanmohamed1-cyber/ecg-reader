@@ -59,6 +59,108 @@
     <p class="file-caption">الحرف فوق كل نبضة هو قرار النموذج. دايرة صلبة خضرا يعني متطابق مع الدكتور، ودايرة متقطعة يعني مختلف. اضغط على أي نبضة تشوف التفاصيل.</p>
   </section>
 
+  <!-- ============ ارفع صورة ============ -->
+  <section class="file-group up-section" aria-labelledby="g-upload">
+    <hgroup class="file-group-head">
+      <p class="file-group-label">جديد</p>
+      <h2 id="g-upload" class="file-group-heading">ارفع صورة ECG واقراها</h2>
+    </hgroup>
+
+    <p class="file-p">لو عندك صورة أو سكرين شوت لشريط ECG، ارفعها هنا. الصفحة بتفصل خط القلب عن شبكة الورق، بتقيس المقياس من الشبكة نفسها (25 مم/ث و10 مم/مللي فولت)، وبتطلّع النبضات وتصنّف كل واحدة زي قسم التجربة بالظبط. كل ده بيحصل في المتصفح، والصورة مش بتترفع على أي سيرفر.</p>
+
+    <div class="up-drop" id="up-drop">
+      <p class="up-drop-title" id="up-empty">اختار صورة من جهازك أو اسحبها هنا</p>
+      <div class="file-choice-row">
+        <button type="button" class="file-button" data-variant="primary" id="up-pick">اختار صورة</button>
+        <button type="button" class="file-button" data-variant="secondary" id="up-sample">جرّب صورة جاهزة</button>
+      </div>
+      <p class="file-caption">PNG أو JPG. أحسن حاجة صورة واضحة للشريط كله والشبكة باينة فيه. تقدر كمان تعمل لصق لسكرين شوت من الكليب بورد.</p>
+      <input type="file" id="up-file" accept="image/*" hidden>
+    </div>
+
+    <div class="up-stage" id="up-stage" hidden>
+      <div class="up-canvas-wrap">
+        <canvas id="up-preview"></canvas>
+        <div class="up-crop" id="up-crop" hidden></div>
+      </div>
+      <p class="file-caption" id="up-crop-hint" hidden>الشبكة أو الخط مش واضحين أوي، فممكن تحدد انت منطقة الرسم: اسحب المربع من جوه، وكبّره أو صغّره من الركن.</p>
+      <div class="file-choice-row">
+        <button type="button" class="file-button" data-variant="primary" id="up-crop-apply" hidden>حلّل المنطقة دي</button>
+        <button type="button" class="file-button" data-variant="secondary" id="up-crop-reset" hidden>سيبه تلقائي</button>
+        <button type="button" class="file-button" data-variant="secondary" id="up-crop-manual" hidden>عدّل منطقة الرسم</button>
+      </div>
+    </div>
+
+    <p class="up-status" id="up-status" role="status" hidden></p>
+
+    <div id="up-result" hidden></div>
+
+    <aside class="file-callout file-bar" data-tone="warning">
+      <span class="file-strong">قبل ما تعتمد على قراية الصورة</span>
+      <span>لو الشبكة مش واضحة، الصفحة بتفترض إن عرض الشريط 10 ثواني، والمقياس بيبقى تقريبي. النموذج والقراية من الصورة الاتنين أدوات بحث، ومش بديل عن قراية دكتور.</span>
+    </aside>
+  </section>
+
+  <!-- ============ التحقق من قراية الصور ============ -->
+  <section class="file-group" aria-labelledby="g-digitize">
+    <hgroup class="file-group-head">
+      <p class="file-group-label">التحقق</p>
+      <h2 id="g-digitize" class="file-group-heading">الصورة بتوصّل لنفس القرار؟</h2>
+    </hgroup>
+
+    <p class="file-p">عشان نعرف الصورة بتضيّع قد إيه، خدنا التسجيلات السبعة اللي فوق ورسمناها على ورق ECG بنفس المقياس (25 مم/ث و10 مم/مللي فولت)، وشغّلنا نفس الكود اللي بيقرا الصور عليها، وبعدها قارنّا قرار النموذج على كل نبضة في الصورة بقراره على نفس النبضة في الإشارة الرقمية الأصلية. المقارنة بين النموذج والنموذج، مش بين النموذج والدكتور، عشان نفصل غلط القراية من الصورة عن غلط النموذج نفسه.</p>
+
+    <div class="file-rows">
+      <div class="file-row">
+        <span class="file-row-slot is-number">1</span>
+        <div class="file-row-body">
+          <div class="file-row-main">
+            <span class="file-strong">صورة نضيفة (سكرين شوت أو سكان)</span>
+            <span class="file-row-detail">56 من 71 نبضة، والشبكة اتقرت صح في 7 تسجيلات من 7</span>
+          </div>
+          <bdi class="file-row-value file-known">78.9%</bdi>
+        </div>
+      </div>
+      <div class="file-row">
+        <span class="file-row-slot is-number">2</span>
+        <div class="file-row-body">
+          <div class="file-row-main">
+            <span class="file-strong">تصوير موبايل عادي</span>
+            <span class="file-row-detail">28 من 66 نبضة، بميل خفيف وبلور بسيط وضغط JPEG</span>
+          </div>
+          <bdi class="file-row-value file-known">42.4%</bdi>
+        </div>
+      </div>
+      <div class="file-row">
+        <span class="file-row-slot is-number">3</span>
+        <div class="file-row-body">
+          <div class="file-row-main">
+            <span class="file-strong">تصوير مبلور ومايل</span>
+            <span class="file-row-detail">34 من 65 نبضة، بلور أقوى وإضاءة متغيرة</span>
+          </div>
+          <bdi class="file-row-value file-known">52.3%</bdi>
+        </div>
+      </div>
+      <div class="file-row">
+        <span class="file-row-slot is-number">4</span>
+        <div class="file-row-body">
+          <div class="file-row-main">
+            <span class="file-strong">تصوير سيء (بلور شديد وتصغير)</span>
+            <span class="file-row-detail">11 من 23 نبضة، أقل من نص الشبكة باين</span>
+          </div>
+          <bdi class="file-row-value file-known">47.8%</bdi>
+        </div>
+      </div>
+    </div>
+
+    <p class="file-p">يعني الصورة النضيفة بتوصل لحوالي 8 قرارات من كل 10، والتصوير بالموبايل بينزل لحوالي النص. الفرق كله جاي من قراية الصورة: الخط اللي بيتقري من صورة مبلورة بيتغيّر شكله شوية، والنموذج بيتأثر بالتغيير ده.</p>
+
+    <aside class="file-callout file-bar" data-tone="warning">
+      <span class="file-strong">حاجة لازم تعرفها عن قسم التجربة</span>
+      <span>لما شغّلنا نفس الكود على الإشارة الرقمية الأصلية للتسجيلات السبعة، النموذج طلّع قرارات مختلفة عن الحروف المعروضة في قسم التجربة في 66% من النبضات. يعني النوافذ اللي في demo.js اتحسبت بطريقة مش قادرين نعيدها من الإشارة نفسها، والأرقام فوق بتقيس القراية من الصورة بس.</span>
+    </aside>
+  </section>
+
   <!-- ============ النتيجة ============ -->
   <section class="file-group" aria-labelledby="g-summary">
     <h2 id="g-summary" class="file-group-heading">النتيجة على التسجيل ده</h2>
@@ -159,6 +261,8 @@
 
 <script src="model.js"></script>
 <script src="demo.js"></script>
+<script src="digitize.js"></script>
 <script src="app.js"></script>
+<script src="upload.js"></script>
 </body>
 </html>
