@@ -1,0 +1,478 @@
+/* ==========================================================================
+   نموذج بيقرا الـ ECG — stylesheet
+   Plain CSS, no build step. Values follow the original File design:
+   cream page, ink #4d3533, teal accent #73a89a, serif headings.
+   ========================================================================== */
+
+:root {
+  /* palette */
+  --ds-page: #fdfcfb;
+  --ds-white: #ffffff;
+  --ds-ink: #4d3533;
+  --ds-ink-2: rgb(77 53 51 / 0.7);
+  --ds-ink-3: rgb(77 53 51 / 0.5);
+  --ds-ink-4: rgb(77 53 51 / 0.2);
+  --ds-teal: #73a89a;
+  --ds-raised: #f6f2ef;
+  --ds-hairline: rgb(77 53 51 / 0.1);
+  --ds-shadow-control: 0 1px 2px rgb(37 31 33 / 0.05);
+  --page: #f4efec;
+
+  /* type */
+  --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial,
+    "Noto Naskh Arabic", "Geeza Pro", sans-serif;
+
+  /* layout */
+  --file-pad-x: 24px;
+  --file-text: 14px;
+  --file-small: 12px;
+  --file-label-col: min(200px, 38%);
+  --file-photo-max-height: 600px;
+  --file-shadow: 0 1px 2px rgb(37 31 33 / 6%), 0 6px 18px rgb(37 31 33 / 5%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--ds-ink);
+  font-family: var(--font-text);
+  font-size: var(--file-text);
+  font-weight: 350;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- the page card ---------- */
+
+.file-card {
+  width: 100%;
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 24px var(--file-pad-x);
+  background: var(--ds-page);
+  color: var(--ds-ink);
+  border-radius: 24px;
+  box-shadow: var(--file-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  font-family: var(--font-text);
+  font-size: var(--file-text);
+  font-weight: 350;
+  line-height: 24px;
+  overflow-wrap: break-word;
+}
+
+.file-card > * {
+  min-width: 0;
+}
+
+.file-card :focus-visible {
+  outline: 2px solid var(--ds-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- header ---------- */
+
+.file-header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.file-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.file-fact {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-weight: 400;
+}
+
+.file-intro {
+  margin: 12px 0 0;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+/* ---------- groups ---------- */
+
+.file-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.file-group[hidden] {
+  display: none;
+}
+
+.file-group-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.file-group-label {
+  margin: 0;
+  font: inherit;
+  color: var(--ds-ink-2);
+}
+
+.file-group-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.file-p {
+  margin: 0;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+.file-caption {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--file-small);
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.file-strong {
+  font-weight: 600;
+}
+
+.file-known {
+  color: var(--ds-teal);
+  font-weight: 600;
+}
+
+/* ---------- choice buttons ---------- */
+
+.file-control {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.file-control-label {
+  color: var(--ds-ink-2);
+}
+
+.file-choice-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--ds-hairline);
+  border-radius: 4px;
+  background: var(--ds-white);
+  color: var(--ds-ink);
+  font: inherit;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  align-self: flex-start;
+  max-width: 100%;
+  box-shadow: var(--ds-shadow-control);
+  cursor: pointer;
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+
+.file-button:hover {
+  background: var(--ds-raised);
+}
+
+.file-button[aria-pressed="true"] {
+  background: var(--ds-teal);
+  border-color: var(--ds-teal);
+  color: var(--ds-white);
+}
+
+/* ---------- key/value facts ---------- */
+
+.file-facts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.file-facts > div {
+  display: grid;
+  grid-template-columns: var(--file-label-col) minmax(0, 1fr);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ds-hairline);
+}
+
+.file-facts > div:last-child {
+  border-bottom: 0;
+}
+
+.file-facts dt {
+  padding-inline-end: 16px;
+  color: var(--ds-ink-2);
+}
+
+.file-facts dd {
+  margin: 0;
+}
+
+/* ---------- numbered rows ---------- */
+
+.file-rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ds-hairline);
+}
+
+.file-row:last-child {
+  border-bottom: 0;
+}
+
+.file-row-slot {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 3px;
+  background: var(--ds-raised);
+  overflow: hidden;
+}
+
+.file-row-slot.is-number {
+  width: 24px;
+  height: auto;
+  background: none;
+  color: var(--ds-ink-2);
+}
+
+.file-row-slot.is-number::after {
+  content: ".";
+}
+
+.file-row-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-row-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 60%;
+  min-width: 0;
+}
+
+.file-row-detail {
+  color: var(--ds-ink-2);
+}
+
+.file-row-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: 600;
+}
+
+/* ---------- figures ---------- */
+
+.file-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.file-figure img {
+  display: block;
+  align-self: flex-start;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--file-photo-max-height);
+  border-radius: 4px;
+  background: var(--ds-raised);
+}
+
+.file-figure figcaption {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--file-small);
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+/* ---------- bullets ---------- */
+
+.file-bullets {
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 20px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 24px;
+}
+
+.file-bullets li {
+  display: list-item;
+  padding-inline-start: 2px;
+}
+
+/* ---------- callout ---------- */
+
+.file-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-wrap: pretty;
+}
+
+.file-callout[data-tone="warning"] {
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--ds-raised);
+  color: var(--ds-ink);
+}
+
+.file-bar {
+  position: relative;
+  padding-inline-start: 16px;
+}
+
+.file-bar::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ds-hairline);
+}
+
+.file-callout[data-tone="warning"]::before {
+  display: none;
+}
+
+/* ---------- closing ---------- */
+
+.file-closing {
+  margin: 0;
+  color: var(--ds-ink-2);
+}
+
+/* ---------- ECG plots ---------- */
+
+.ecg-box {
+  border: 1px solid var(--ds-hairline);
+  border-radius: 8px;
+  padding: 8px;
+  background: var(--ds-page);
+}
+
+.ecg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ecg-beat {
+  cursor: pointer;
+}
+
+.ecg-beat:focus {
+  outline: none;
+}
+
+.ecg-mini {
+  border: 1px solid var(--ds-hairline);
+  border-radius: 8px;
+  padding: 8px;
+  max-width: 360px;
+}
+
+.ecg-mini svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- wider screens ---------- */
+
+@media (min-width: 768px) {
+  .file-card {
+    --file-pad-x: 36px;
+    padding: 36px;
+  }
+
+  .file-title {
+    font-size: 36px;
+  }
+
+  .file-intro,
+  .file-closing,
+  .file-p {
+    max-width: 72ch;
+  }
+}
+
+/* ---------- phones: keep buttons tappable ---------- */
+
+@media (max-width: 600px) {
+  .file-card {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .file-button {
+    min-height: 44px;
+  }
+}
