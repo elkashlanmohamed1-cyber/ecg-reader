@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>نموذج بيقرا الـ ECG</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="file-card" dir="rtl" lang="ar">
+
+  <header class="file-header">
+    <h1 class="file-title">نموذج بيقرا الـ ECG</h1>
+    <p class="file-fact">نموذج بحثي، مش للتشخيص</p>
+    <p class="file-intro">النموذج بيقرا نبضات القلب في تسجيل ECG ويصنّف كل نبضة: طبيعية، أو مبكرة من الأذين، أو مبكرة من البطين (PVC)، أو اندماج. اتدرّب على بيانات PhysioNet المفتوحة.</p>
+  </header>
+
+  <!-- ============ التجربة ============ -->
+  <section class="file-group" aria-labelledby="g-demo">
+    <hgroup class="file-group-head">
+      <p class="file-group-label">اختار تسجيل</p>
+      <h2 id="g-demo" class="file-group-heading">جرّب النموذج على تسجيلات حقيقية</h2>
+    </hgroup>
+
+    <p class="file-p">التسجيلات دي من قاعدة MIT-BIH، من مرضى النموذج ما اتدرّبش عليهم. النموذج بيشتغل هنا في المتصفح ومش بيشوف تشخيص الدكتور، وبنعرضه بس للمقارنة.</p>
+
+    <div class="file-control" role="group" aria-labelledby="l-record">
+      <span id="l-record" class="file-control-label">التسجيل</span>
+      <div class="file-choice-row" id="record-choice">
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="233" aria-pressed="true">233</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="100" aria-pressed="false">100</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="221" aria-pressed="false">221</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="228" aria-pressed="false">228</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="210" aria-pressed="false">210</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="232" aria-pressed="false">232</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="214" aria-pressed="false">214</button>
+      </div>
+    </div>
+
+    <p class="file-p" id="record-note">تسجيل 233: نبضات PVC كتيرة.</p>
+
+    <div class="file-control" role="group" aria-labelledby="l-window">
+      <span id="l-window" class="file-control-label">الفترة بالثواني</span>
+      <div class="file-choice-row" id="window-choice">
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="0" aria-pressed="true">من 0 إلى 5</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="1" aria-pressed="false">من 5 إلى 10</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="2" aria-pressed="false">من 10 إلى 15</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="3" aria-pressed="false">من 15 إلى 20</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="4" aria-pressed="false">من 20 إلى 25</button>
+        <button type="button" class="file-button is-compact" data-variant="secondary" data-value="5" aria-pressed="false">من 25 إلى 30</button>
+      </div>
+    </div>
+
+    <div class="ecg-box" dir="ltr" id="ecg-box"></div>
+
+    <p class="file-caption">الحرف فوق كل نبضة هو قرار النموذج. دايرة صلبة خضرا يعني متطابق مع الدكتور، ودايرة متقطعة يعني مختلف. اضغط على أي نبضة تشوف التفاصيل.</p>
+  </section>
+
+  <!-- ============ النتيجة ============ -->
+  <section class="file-group" aria-labelledby="g-summary">
+    <h2 id="g-summary" class="file-group-heading">النتيجة على التسجيل ده</h2>
+    <dl class="file-facts" id="summary-facts"></dl>
+    <p class="file-p">دي النبضات المحسوبة في المقطع اللي اتعرض (30 ثانية) من التسجيل.</p>
+  </section>
+
+  <!-- ============ النبضة المختارة ============ -->
+  <section class="file-group" id="beat-group" aria-labelledby="g-beat" hidden>
+    <h2 id="g-beat" class="file-group-heading">النبضة اللي اخترتها</h2>
+    <div id="beat-body"></div>
+  </section>
+
+  <!-- ============ الدقة ============ -->
+  <section class="file-group" aria-labelledby="g-accuracy">
+    <hgroup class="file-group-head">
+      <p class="file-group-label">الدقة</p>
+      <h2 id="g-accuracy" class="file-group-heading">الأداء على مرضى جداد</h2>
+    </hgroup>
+    <p class="file-p">اتدرّب النموذج على 22 مريض واتختبر على 22 مريض مختلفين، عشان الأرقام تبقى صادقة.</p>
+
+    <div class="file-rows">
+      <div class="file-row">
+        <span class="file-row-slot is-number">1</span>
+        <div class="file-row-body">
+          <div class="file-row-main">
+            <span class="file-strong">اكتشاف الـ PVC</span>
+            <span class="file-row-detail">sensitivity 87.9%، specificity 91.2%</span>
+          </div>
+          <bdi class="file-row-value file-known">AUC 0.971</bdi>
+        </div>
+      </div>
+      <div class="file-row">
+        <span class="file-row-slot is-number">2</span>
+        <div class="file-row-body">
+          <div class="file-row-main">
+            <span class="file-strong">النبضات فوق البطينية</span>
+            <span class="file-row-detail">sensitivity 56.8%، specificity 90.7%</span>
+          </div>
+          <bdi class="file-row-value file-known">AUC 0.831</bdi>
+        </div>
+      </div>
+      <div class="file-row">
+        <span class="file-row-slot is-number">3</span>
+        <div class="file-row-body">
+          <div class="file-row-main">
+            <span class="file-strong">النبضات الطبيعية</span>
+            <span class="file-row-detail">sensitivity 78.5%</span>
+          </div>
+          <bdi class="file-row-value file-known">AUC 0.903</bdi>
+        </div>
+      </div>
+      <div class="file-row">
+        <span class="file-row-slot is-number">4</span>
+        <div class="file-row-body">
+          <div class="file-row-main">
+            <span class="file-strong">الدقة الكلية</span>
+            <span class="file-row-detail">على 49,687 نبضة من 22 مريض لم يشوفهم النموذج</span>
+          </div>
+          <bdi class="file-row-value file-known">77.9%</bdi>
+        </div>
+      </div>
+    </div>
+
+    <figure class="file-figure" data-fit="contain">
+      <img src="roc_curves.png" alt="منحنيات ROC لكل فئة">
+      <figcaption>منحنيات ROC على مجموعة الاختبار</figcaption>
+    </figure>
+
+    <figure class="file-figure" data-fit="contain">
+      <img src="confusion_matrix.png" alt="مصفوفة الالتباس على مجموعة الاختبار">
+      <figcaption>مصفوفة الالتباس: الصفوف تشخيص الدكتور والأعمدة قرار النموذج</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ الطريقة ============ -->
+  <section class="file-group" aria-labelledby="g-method">
+    <hgroup class="file-group-head">
+      <p class="file-group-label">الطريقة</p>
+      <h2 id="g-method" class="file-group-heading">إزاي اتبنى</h2>
+    </hgroup>
+    <ul class="file-bullets">
+      <li>البيانات: قاعدة MIT-BIH من PhysioNet، تسجيلات بقناتين وكل نبضة عليها تشخيص دكتور.</li>
+      <li>كل نبضة بتتقص حوالي ثانية حواليها، وبنضيف توقيت النبضة بالنسبة للي قبلها وللي بعدها.</li>
+      <li>الشبكة العصبية فيها طبقتين مخفيتين (256 ثم 128) وبتطلع احتمال لكل فئة من الخمسة.</li>
+      <li>التقسيم بين مرضى التدريب ومرضى الاختبار على طريقة de Chazal 2004.</li>
+    </ul>
+  </section>
+
+  <aside class="file-callout file-bar" data-tone="warning">
+    <span class="file-strong">قبل ما تعتمد عليه</span>
+    <span>النموذج أداة بحث وتعلم ومش جهاز طبي. أي استخدام على مرضى محتاج تحقق خارجي وموافقات. التسجيلات المعروضة بتجرب النموذج على بيانات اختبار بس.</span>
+  </aside>
+
+  <footer class="file-closing">بيانات: MIT-BIH Arrhythmia Database على PhysioNet. الأرقام من التقييم على مجموعة الاختبار.</footer>
+
+</main>
+
+<script src="model.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
